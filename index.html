@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UHVPE Assessment Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <div id="home-screen" class="screen">
+            <div class="dashboard-card">
+                <div class="dash-header">
+                    <div class="logo-area">
+                        <i class="fa-solid fa-graduation-cap logo-icon"></i>
+                        <h1>UHVPE Question Bank</h1>
+                    </div>
+                    <p>Universal Human Values & Professional Ethics</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <h3>Total Pool</h3>
+                        <p>115 Questions</p>
+                    </div>
+                    <div class="stat-box">
+                        <i class="fa-solid fa-clipboard-list"></i>
+                        <h3>This Session</h3>
+                        <p>50 Questions</p>
+                    </div>
+                    <div class="stat-box">
+                        <i class="fa-solid fa-clock"></i>
+                        <h3>Time Limit</h3>
+                        <p>Unlimited</p>
+                    </div>
+                </div>
+
+                <div class="dash-footer">
+                    <p class="instruction-text">Each session randomizes 50 unique questions.</p>
+                    <button id="start-quiz-btn" class="btn primary-btn btn-lg">
+                        Start New Quiz <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="quiz-screen" class="screen hidden">
+            <div class="quiz-card">
+                <div class="header">
+                    <button id="home-btn" class="icon-btn" title="Back to Home">
+                        <i class="fa-solid fa-house"></i>
+                    </button>
+                    <div class="progress-info">
+                        <span id="question-count">Question 1 / 50</span>
+                    </div>
+                    <div class="score-badge">
+                        Score: <span id="current-score">0</span>
+                    </div>
+                </div>
+                
+                <div class="progress-bar-bg">
+                    <div id="progress-bar" class="progress-bar-fill"></div>
+                </div>
+
+                <div class="question-area">
+                    <h2 id="question-text">Loading Question...</h2>
+                    <div id="options-container" class="options-list">
+                        </div>
+                    
+                    <div id="feedback-area" class="feedback hidden">
+                        <h4 id="feedback-title"></h4>
+                        <p id="feedback-text"></p>
+                    </div>
+                </div>
+
+                <div class="footer">
+                    <button id="submit-answer-btn" class="btn primary-btn" disabled>Submit</button>
+                    <button id="next-question-btn" class="btn secondary-btn hidden">Next <i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <div id="result-screen" class="screen hidden">
+            <div class="result-card">
+                <div class="result-header">
+                    <i class="fa-solid fa-trophy result-icon"></i>
+                    <h2>Session Completed</h2>
+                </div>
+                <div class="result-body">
+                    <div class="score-circle">
+                        <span id="final-percentage">0%</span>
+                    </div>
+                    <p class="score-text">You scored <strong id="final-score">0</strong> out of <strong id="total-session-questions">50</strong></p>
+                    
+                    <div id="incorrect-list" class="incorrect-list hidden">
+                        <h3><i class="fa-solid fa-circle-exclamation"></i> Review Incorrect Answers</h3>
+                        <div id="review-container">
+                            </div>
+                    </div>
+
+                    <div class="result-actions">
+                        <button id="return-home-btn" class="btn outline-btn">Back to Dashboard</button>
+                        <button id="restart-btn" class="btn primary-btn">Retake New Quiz</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
